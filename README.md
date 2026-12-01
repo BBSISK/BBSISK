@@ -3,6 +3,7 @@
 **Engineer turned software developer.** I spent 30 years at Intel Ireland leading engineering teams in high-volume, tightly controlled manufacturing ([career history](career.md)). Now I build AI agents and AI-enabled applications, measure whether they work, and ship them to production.
 
 - 🎓 Completing a **Higher Diploma in Software Development** at Maynooth University (2027)
+- 📱 **Published on the Apple App Store:** [Taxi of Mum & Dad](https://apps.apple.com/ie/app/taxi-of-mum-dad/id6840149708), my first iPhone app, taken from idea through Apple review to release
 - 🤖 I build with AI agents every day (Claude Code, Google Antigravity), and I build agents into my own apps
 - 🔎 **Ask me anything about my work:** [Ask Barry](https://ask-barry.onrender.com) is my retrieval-augmented generation (RAG) assistant. It answers from my public docs and cites its sources
 - 🧭 **Hiring?** [Paste your job ad](https://ask-barry.onrender.com/evidence), or photograph it on your phone: an AI agent I built maps each requirement to evidence in my project docs, with links, and you can share the result by QR code, WhatsApp or email
@@ -57,6 +58,17 @@ A retrieval-augmented generation (RAG) assistant, live in production, that answe
 
 `Azure AI Search` `Azure OpenAI` `RAG` `Embeddings` `LLM evaluation` `Terraform` `GitHub Actions` `MCP server` `Microsoft Agent Framework` `LangGraph` `AI agents` `LLM-as-judge` `TypeSafe Jev` `Amazon Bedrock`
 
+**[Taxi of Mum & Dad](https://apps.apple.com/ie/app/taxi-of-mum-dad/id6840149708)** · 📱 **Live on the App Store** · [web app](https://taxi-mum-dad-eu.onrender.com) · [code](https://github.com/BBSISK/taxi-mum-dad)
+
+[![Download on the App Store](https://img.shields.io/badge/App_Store-Download-0D96F6?logo=apple&logoColor=white)](https://apps.apple.com/ie/app/taxi-of-mum-dad/id6840149708)
+
+A family app that turns the lift into a game: a parent starts a meter, the app times and measures the trip, and the kids' tab grows with cheeky surcharges ("Backseat driver +3"). Kids pay it off with jobs: a tidy room, a visit to Granny, an outdoor afternoon instead of games. It is designed around real family life: kids have no login (their secret receipt link is their only way in), receipts go by Messages, WhatsApp, AirDrop or QR code, credits come off only when a parent confirms, and the data is EU-hosted and minimal.
+- **From idea to the App Store:** approved by Apple in November 2026 and live in Ireland and the UK. The iPhone app is a Capacitor 8 native shell around the live PWA, adding the iOS share sheet, haptics on meter actions and opt-in local notifications when a promised job is due. I handled the whole release myself: App Store Connect metadata, privacy labels, age rating, screenshots and review notes. The Android version is in closed testing on Google Play.
+- **Ship only what's finished:** Apple rejects hidden features, so the in-car games sit behind a feature flag that removes their routes and scripts entirely. The store app runs with them off, and a separate "Labs" deployment of the same code runs them on for testing on real drives.
+- **In-car games for the whole family (in Labs):** Car Bingo (I-spy from an Irish car window, memorise then hide) and County Collector (spot number plates and fill a passport of the 26 Republic counties). They are hands-free by voice, with tap buttons as a fallback, and no audio or transcripts reach the server.
+- **Built to be trusted:** GDPR export and delete for a child or a family, location used only while the meter runs (only total kilometres are saved), 36 pytest tests plus Playwright browser tests with simulated speech.
+`Flask` `PostgreSQL` `PWA` `Capacitor` `iOS` `App Store` `Google Play` `Feature flags` `Web Speech API` `Playwright` `GDPR`
+
 **[Agent Quest](https://github.com/BBSISK/agent-quest-java)**
 An AI game-master agent written in Java on Amazon Bedrock with no agent framework: a hand-written agentic loop on the Converse API with four tools, tested with 24 JUnit tests against a scripted fake model. I benchmarked two models on the same scripted game, judged from the tool log: Claude Haiku 4.5 recorded 9 of 9 required state changes and Amazon Nova 2 Lite recorded 0 of 9, even with an explicit prompt rule. Choosing the model mattered more than the prompt.
 - **Now with a memory in the cloud:** a Spring Boot REST API saves every game to MySQL on **Amazon RDS**. Five tables with foreign keys and CHECK constraints (the database itself refuses negative gold), parameterised SQL through JdbcTemplate, and each turn saved in one transaction with its tool calls. Proved live with a restart test: the server was stopped and started, and the game came back from RDS with its gold and its story. 44 tests run on every push against an in-memory database, with no AWS needed. A React front end is next.
@@ -90,12 +102,6 @@ A streaming replay of the public SECOM fab dataset (1,567 runs, 590 sensors) aim
 WhatsApp-based family-history service built on a privacy-first architecture: a grandparent answers one weekly question at a time and the answers pass to a family member, without the content ever being stored. The older person gives her own consent, the questions never assume a conventional life, and the system never assumes someone has died. The StoryCatcher feature lets relatives record interviews together, with per-interviewee access control, client-side encryption and families keeping recordings in their own Google Drive. German localisation, automated API and browser test suites.
 `Flask` `WhatsApp Business API` `Cloudflare R2` `Playwright` `Flask-Babel`
 
-**[Taxi of Mum & Dad](https://taxi-mum-dad-eu.onrender.com)** · [code](https://github.com/BBSISK/taxi-mum-dad)
-A family web app that turns the lift into a game: a parent starts a meter, the app times and measures the trip, and the kids' tab grows with cheeky surcharges ("Backseat driver +3"). Kids pay it off with jobs: a tidy room, a visit to Granny, an outdoor afternoon instead of games. It is designed around real family life: kids have no login (their secret receipt link is their only way in), receipts go by WhatsApp or QR code, credits come off only when a parent confirms, and the data is EU-hosted and minimal. Now in early testing with families.
-- **In-car games for the whole family:** Car Bingo (I-spy from an Irish car window, memorise then hide) and County Collector (spot number plates and fill a passport of the 26 Republic counties). They are hands-free by voice, with tap buttons as a fallback, and no audio or transcripts reach the server. Getting voice to work alongside a car radio is still being tested on real drives.
-- **Built to be trusted:** installable PWA, GDPR export and delete for a child or a family, 36 pytest tests plus Playwright browser tests with simulated speech.
-`Flask` `PostgreSQL` `PWA` `Web Speech API` `Playwright` `GDPR`
-
 **[AgentMath](https://www.agentmath.app)**
 Adaptive maths learning platform for Irish Junior Cycle students (aged 12 to 16), with 3,000+ assessment items, classroom games, teacher dashboards that show where students are stuck, and personalised assignments.
 `Flask` `SQLite` `JavaScript`
@@ -125,6 +131,7 @@ Year-long: Object-Oriented Programming across multiple languages. I publish cour
 
 **Languages:** Java (I write it by hand: HDip coursework, and Agent Quest's agent loop and tools) · SQL · Python · JavaScript · HTML/CSS (Python and web code built with Claude Code: I specify, review, test and deploy every change) · TypeScript and React (Degree Drift dashboard, practice and course work) · D3
 **Frameworks:** Flask · Gunicorn · Spring Boot (REST API, JdbcTemplate; learning)
+**Mobile:** iOS app published on the App Store (Capacitor 8, Xcode, App Store Connect) · Android (Google Play closed testing) · PWAs (service workers, offline, install prompts)
 **Data:** PostgreSQL · MySQL (Amazon RDS) · SQLite · data modelling & migrations · vector & hybrid search · open-data pipelines (CSO, Property Price Register, planning data) · data profiling and quality · data visualisation (D3)
 **Cloud & DevOps:** Docker · Terraform · GitHub Actions (CI/CD, GitHub OIDC) · Render · Microsoft Azure (Entra ID) · AWS (Bedrock, RDS, ECR, IAM) · Cloudflare · Cloudinary
 **AI:** RAG · Azure OpenAI · Azure AI Search · Amazon Bedrock · LLM evaluation (LLM-as-judge, hand-labelled agreement testing) · AI agents (Microsoft Agent Framework, LangGraph, a hand-written Java agent loop, tool calling, guardrails, agent evaluation) · MCP · TypeSafe Jev (Cloudflare Workers AI) · Claude Code · Claude API · Gemini API
