@@ -1,6 +1,6 @@
 ### Hi, I'm Barry 👋
 
-**Engineer turned software developer.** I spent 30 years at Intel Ireland leading engineering teams in high-volume, tightly controlled manufacturing ([career history](career.md)). Now I build AI agents and AI-enabled applications, measure whether they work, and ship them to production.
+**Engineer turned software developer.** Lean Thinking and Model Based Problem Solving mentality based on 30 years at Intel Ireland experience applied to Software Development. Now I build AI agents and AI-enabled applications, measure whether they work, and ship them to production.
 
 - 🎓 Completing a **Higher Diploma in Software Development** at Maynooth University (2027)
 - 📱 **Published on the Apple App Store:** [Taxi of Mum & Dad](https://apps.apple.com/ie/app/taxi-of-mum-dad/id6840149708), my first iPhone app, taken from idea through Apple review to release
