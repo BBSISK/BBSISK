@@ -4,7 +4,7 @@
 
 - 🎓 Completing a **Higher Diploma in Software Development** at Maynooth University (2027)
 - 📱 **Published on the Apple App Store:** [Taxi of Mum & Dad](https://apps.apple.com/ie/app/taxi-of-mum-dad/id6840149708), my first iPhone app, taken from idea through Apple review to release
-- 🆕 **New this week:** [Craic the Map](https://craic-the-map.onrender.com), a daily Irish map game with a county league, and an AI agent that watches what my live apps cost on Render and Neon. In its first week it found two leaks worth about €21 a month
+- 🆕 **New this week:** [Craic the Map](https://craic-the-map.onrender.com), a daily Irish map game with a county league, and an AI agent that watches what my live apps cost on Render and Neon. In its first week it found two leaks 
 - 🤖 I build with AI agents every day (Claude Code, Google Antigravity), and I build agents into my own apps
 - 🔎 **Ask me anything about my work:** [Ask Barry](https://ask-barry.onrender.com) is my retrieval-augmented generation (RAG) assistant. It answers from my public docs and cites its sources
 - 🧭 **Hiring?** [Paste your job ad](https://ask-barry.onrender.com/evidence), or photograph it on your phone: an AI agent I built maps each requirement to evidence in my project docs, with links, and you can share the result by QR code, WhatsApp or email
