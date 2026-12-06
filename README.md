@@ -4,6 +4,7 @@
 
 - 🎓 Completing a **Higher Diploma in Software Development** at Maynooth University (2027)
 - 📱 **Published on the Apple App Store:** [Taxi of Mum & Dad](https://apps.apple.com/ie/app/taxi-of-mum-dad/id6840149708), my first iPhone app, taken from idea through Apple review to release
+- 🆕 **New this week:** [Craic the Map](https://craic-the-map.onrender.com), a daily Irish map game with a county league, and an AI agent that watches what my live apps cost on Render and Neon. In its first week it found two leaks worth about €21 a month
 - 🤖 I build with AI agents every day (Claude Code, Google Antigravity), and I build agents into my own apps
 - 🔎 **Ask me anything about my work:** [Ask Barry](https://ask-barry.onrender.com) is my retrieval-augmented generation (RAG) assistant. It answers from my public docs and cites its sources
 - 🧭 **Hiring?** [Paste your job ad](https://ask-barry.onrender.com/evidence), or photograph it on your phone: an AI agent I built maps each requirement to evidence in my project docs, with links, and you can share the result by QR code, WhatsApp or email
@@ -69,6 +70,19 @@ A family app that turns the lift into a game: a parent starts a meter, the app t
 - **Built to be trusted:** GDPR export and delete for a child or a family, location used only while the meter runs (only total kilometres are saved), 36 pytest tests plus Playwright browser tests with simulated speech.
 `Flask` `PostgreSQL` `PWA` `Capacitor` `iOS` `App Store` `Google Play` `Feature flags` `Web Speech API` `Playwright` `GDPR`
 
+**[Craic the Map](https://craic-the-map.onrender.com)** · 🎮 Live daily game · [code](https://github.com/BBSISK/craic-the-map)
+A daily Irish map game. You get five places a day, from easy cities to hard historic sites, plus a bonus round. You tap where you think each one is on a satellite map of Ireland, score by distance, and play for your county in a 32-county league.
+- **Checked in code:** 100 places over five levels plus 30 bonus places, dealt so that no place comes back within 16 days. `npm test` checks that every place sits inside the boundary of its stated county and that nothing repeats over the next two years. That means new places can't quietly break the game.
+- **Honest league tables:** a game only counts for your county if you score over 55%. Counties are ranked on their average over today, the week, the month and three months, and a minimum-players setting keeps counties with very few players out. Demo data is flagged in the database and removed with one query.
+- **Small and cheap to run:** a plain Node.js server with a small API and PostgreSQL, and MapLibre GL JS with Sentinel-2 satellite imagery, used under its non-commercial licence. Every place comes with its Irish name, what the name means and a fact.
+`Node.js` `PostgreSQL` `MapLibre GL JS` `GeoJSON` `Data validation` `Render`
+
+**Render & Neon spend watch** · AI ops agent
+I have several apps live on Render, with databases on Neon, so I built a scheduled Claude agent to keep an eye on what they cost. It reads my Render services and Neon projects through their official MCP servers and reports what is running, what it costs and what is wasting money. It only reports: every fix is a decision I make and check myself. In its first week it found two real problems:
+- **A database that never slept:** In My Time's `/health` route queried the database on every call. Render checks `/health` every 5 seconds and UptimeRobot every 5 minutes, so the Neon database never reached its 5 idle minutes and cost about €17 a month. `/health` no longer touches the database (live on 5 December), which should save about €15 a month. The trade-off is a ½ to 1 second delay on the first request after a quiet spell.
+- **A paid service that had been down for a week:** AgentMath's health check had returned 503 since 27 November, most likely because its Neon database had been deleted. I suspended the service, saving about €6 a month, and deleted nothing, so it can come back once it has a new database.
+`Claude agents` `MCP` `Render` `Neon` `Cost monitoring (FinOps)` `Health checks`
+
 **[Agent Quest](https://github.com/BBSISK/agent-quest-java)**
 An AI game-master agent written in Java on Amazon Bedrock with no agent framework: a hand-written agentic loop on the Converse API with four tools, tested with 24 JUnit tests against a scripted fake model. I benchmarked two models on the same scripted game, judged from the tool log: Claude Haiku 4.5 recorded 9 of 9 required state changes and Amazon Nova 2 Lite recorded 0 of 9, even with an explicit prompt rule. Choosing the model mattered more than the prompt.
 - **Now with a memory in the cloud:** a Spring Boot REST API saves every game to MySQL on **Amazon RDS**. Five tables with foreign keys and CHECK constraints (the database itself refuses negative gold), parameterised SQL through JdbcTemplate, and each turn saved in one transaction with its tool calls. Proved live with a restart test: the server was stopped and started, and the game came back from RDS with its gold and its story. 44 tests run on every push against an in-memory database, with no AWS needed. A React front end is next.
@@ -129,12 +143,12 @@ Year-long: Object-Oriented Programming across multiple languages. I publish cour
 
 ### 🧰 Toolbox
 
-**Languages:** Java (I write it by hand: HDip coursework, and Agent Quest's agent loop and tools) · SQL · Python · JavaScript · HTML/CSS (Python and web code built with Claude Code: I specify, review, test and deploy every change) · TypeScript and React (Degree Drift dashboard, practice and course work) · D3
+**Languages:** Java (I write it by hand: HDip coursework, and Agent Quest's agent loop and tools) · SQL · Python · JavaScript · HTML/CSS (Python and web code built with Claude Code: I specify, review, test and deploy every change) · TypeScript and React (Degree Drift dashboard, practice and course work) · D3 · Node.js (Craic the Map server)
 **Frameworks:** Flask · Gunicorn · Spring Boot (REST API, JdbcTemplate; learning)
 **Mobile:** iOS app published on the App Store (Capacitor 8, Xcode, App Store Connect) · Android (Google Play closed testing) · PWAs (service workers, offline, install prompts)
-**Data:** PostgreSQL · MySQL (Amazon RDS) · SQLite · data modelling & migrations · vector & hybrid search · open-data pipelines (CSO, Property Price Register, planning data) · data profiling and quality · data visualisation (D3)
+**Data:** PostgreSQL · MySQL (Amazon RDS) · SQLite · data modelling & migrations · vector & hybrid search · open-data pipelines (CSO, Property Price Register, planning data) · data profiling and quality · data visualisation (D3) · maps and geodata (MapLibre GL JS, GeoJSON)
 **Cloud & DevOps:** Docker · Terraform · GitHub Actions (CI/CD, GitHub OIDC) · Render · Microsoft Azure (Entra ID) · AWS (Bedrock, RDS, ECR, IAM) · Cloudflare · Cloudinary
-**AI:** RAG · Azure OpenAI · Azure AI Search · Amazon Bedrock · LLM evaluation (LLM-as-judge, hand-labelled agreement testing) · AI agents (Microsoft Agent Framework, LangGraph, a hand-written Java agent loop, tool calling, guardrails, agent evaluation) · MCP · TypeSafe Jev (Cloudflare Workers AI) · Claude Code · Claude API · Gemini API
+**AI:** RAG · Azure OpenAI · Azure AI Search · Amazon Bedrock · LLM evaluation (LLM-as-judge, hand-labelled agreement testing) · AI agents (Microsoft Agent Framework, LangGraph, a hand-written Java agent loop, tool calling, guardrails, agent evaluation, a scheduled cost-watch agent on Render and Neon MCP) · MCP · TypeSafe Jev (Cloudflare Workers AI) · Claude Code · Claude API · Gemini API
 **Integrations:** REST APIs · webhooks · Twilio / WhatsApp · OAuth (Google, Microsoft/Azure)
 
 ---
