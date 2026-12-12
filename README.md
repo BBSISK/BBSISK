@@ -4,6 +4,7 @@
 
 - 🎓 Completing a **Higher Diploma in Software Development** at Maynooth University (2027)
 - 📱 **Published on the Apple App Store:** [Taxi of Mum & Dad](https://apps.apple.com/ie/app/taxi-of-mum-dad/id6840149708), my first iPhone app, taken from idea through Apple review to release
+- 🆕 **New this month:** [MintedMU](https://mintedmu.onrender.com), a student swap marketplace I lead as Scrum Master in a team of four (React Native, Firebase), and [Yule Love This](https://yule-love-this.onrender.com), pop-up 3D Christmas cards you build in a browser and send on WhatsApp
 - 🆕 **New this week:** [Craic the Map](https://craic-the-map.onrender.com), a daily Irish map game with a county league, and an AI agent that watches what my live apps cost on Render and Neon. In its first week it found two leaks 
 - 🤖 I build with AI agents every day (Claude Code, Google Antigravity), and I build agents into my own apps
 - 🔎 **Ask me anything about my work:** [Ask Barry](https://ask-barry.onrender.com) is my retrieval-augmented generation (RAG) assistant. It answers from my public docs and cites its sources
@@ -77,6 +78,21 @@ A daily Irish map game. You get five places a day, from easy cities to hard hist
 - **Small and cheap to run:** a plain Node.js server with a small API and PostgreSQL, and MapLibre GL JS with Sentinel-2 satellite imagery, used under its non-commercial licence. Every place comes with its Irish name, what the name means and a fact.
 `Node.js` `PostgreSQL` `MapLibre GL JS` `GeoJSON` `Data validation` `Render`
 
+**[MintedMU](https://mintedmu.onrender.com)** · 👥 Team project, live web demo · [code](https://github.com/BBSISK/CS385_Mobile_App)
+A free swap marketplace for Maynooth University students, built for my Mobile Application Development module (theme: "a sustainable environment"). Students list things they no longer need under Clothes, Accessories, Electrical and Books, another student requests an item, and both earn carbon points and an estimated kg CO₂e saved when the hand-over is done. I am Lead and Scrum Master in a team of four, running one-week sprints in Jira.
+- **Rules the server enforces:** the swap goes request, accept, meet, both confirm. Each step is a pure, tested TypeScript function, and Firestore security rules enforce the same steps on the server: only the owner can reply, each student confirms only for themselves, and points are recorded once, in the step that completes the swap.
+- **Built so the backend can change:** screens never call Firebase directly. They use hooks over one `Backend` interface, with an in-memory version for tests and offline demos, and a contract test checks the rules every backend must follow.
+- **Carbon figures with sources:** UK government (DESNZ) material factors, with the clothing factor read live from the Climatiq API through a Firebase Cloud Function, so the API key never reaches the app.
+- **Team quality gates:** 203 Jest tests, including a full two-person swap, plus ESLint, Prettier, Husky pre-commit hooks and GitHub Actions CI on every pull request. The web build redeploys to Render on every merge, and a read-only admin dashboard shows campus totals.
+`React Native` `Expo` `TypeScript` `Firebase` `Cloud Firestore` `Security rules` `Cloud Functions` `Jest` `GitHub Actions` `Jira (Scrum)` `Team project`
+
+**[Yule Love This](https://yule-love-this.onrender.com)** · 🎄 Live seasonal app · [code](https://github.com/BBSISK/yule-love-this)
+Pop-up 3D Christmas cards that you build in a browser and send as a private link on WhatsApp. The sender picks one of five designs and adds words, photos, a letter, a short video or voice note and a music-box tune. The recipient needs no account: the card arrives gift-wrapped, unwraps and pops up in 3D, and they can send a reaction back. Cards can be held until a date, and the sender gets a reminder (WhatsApp through Twilio, or email) on the morning it opens.
+- **Private by design:** only the sender has an account. Card links carry 128 bits of randomness and are hidden from search engines, and every card and its photos are deleted after 30 days by a nightly job, with a storage lifecycle rule as a second safety net.
+- **Cleans what people upload:** photos are re-encoded on the server with all metadata, including GPS, stripped. Videos are checked, limited to 30 seconds and stripped of location and device data with ffmpeg.
+- **Locked down:** a strict Content Security Policy with no inline scripts and no third-party requests (fonts and art are self-hosted), CSRF protection, rate limits, single-use sign-in links, and download-my-data and delete-my-account on the account page. 31 pytest tests cover sign-in, privacy, purge and metadata stripping.
+`Flask` `PostgreSQL (Neon)` `Cloudflare R2` `Twilio WhatsApp` `ffmpeg` `CSS 3D` `GDPR` `Render`
+
 **Render & Neon spend watch** · AI ops agent
 I have several apps live on Render, with databases on Neon, so I built a scheduled Claude agent to keep an eye on what they cost. It reads my Render services and Neon projects through their official MCP servers and reports what is running, what it costs and what is wasting money. It only reports: every fix is a decision I make and check myself. In its first week it found two real problems:
 - **A database that never slept:** In My Time's `/health` route queried the database on every call. Render checks `/health` every 5 seconds and UptimeRobot every 5 minutes, so the Neon database never reached its 5 idle minutes and cost about €17 a month. `/health` no longer touches the database (live on 5 December), which should save about €15 a month. The trade-off is a ½ to 1 second delay on the first request after a quiet spell.
@@ -145,8 +161,8 @@ Year-long: Object-Oriented Programming across multiple languages. I publish cour
 
 **Languages:** Java (I write it by hand: HDip coursework, and Agent Quest's agent loop and tools) · SQL · Python · JavaScript · HTML/CSS (Python and web code built with Claude Code: I specify, review, test and deploy every change) · TypeScript and React (Degree Drift dashboard, practice and course work) · D3 · Node.js (Craic the Map server)
 **Frameworks:** Flask · Gunicorn · Spring Boot (REST API, JdbcTemplate; learning)
-**Mobile:** iOS app published on the App Store (Capacitor 8, Xcode, App Store Connect) · Android (Google Play closed testing) · PWAs (service workers, offline, install prompts)
-**Data:** PostgreSQL · MySQL (Amazon RDS) · SQLite · data modelling & migrations · vector & hybrid search · open-data pipelines (CSO, Property Price Register, planning data) · data profiling and quality · data visualisation (D3) · maps and geodata (MapLibre GL JS, GeoJSON)
+**Mobile:** iOS app published on the App Store (Capacitor 8, Xcode, App Store Connect) · React Native with Expo (MintedMU, team project) · Android (Google Play closed testing) · PWAs (service workers, offline, install prompts)
+**Data:** PostgreSQL · Firebase (Firestore, security rules, Cloud Functions) · MySQL (Amazon RDS) · SQLite · data modelling & migrations · vector & hybrid search · open-data pipelines (CSO, Property Price Register, planning data) · data profiling and quality · data visualisation (D3) · maps and geodata (MapLibre GL JS, GeoJSON)
 **Cloud & DevOps:** Docker · Terraform · GitHub Actions (CI/CD, GitHub OIDC) · Render · Microsoft Azure (Entra ID) · AWS (Bedrock, RDS, ECR, IAM) · Cloudflare · Cloudinary
 **AI:** RAG · Azure OpenAI · Azure AI Search · Amazon Bedrock · LLM evaluation (LLM-as-judge, hand-labelled agreement testing) · AI agents (Microsoft Agent Framework, LangGraph, a hand-written Java agent loop, tool calling, guardrails, agent evaluation, a scheduled cost-watch agent on Render and Neon MCP) · MCP · TypeSafe Jev (Cloudflare Workers AI) · Claude Code · Claude API · Gemini API
 **Integrations:** REST APIs · webhooks · Twilio / WhatsApp · OAuth (Google, Microsoft/Azure)
