@@ -7,9 +7,9 @@ Built, live and evaluated at the same time.
 4
 Python & Flask
 Ask Barry
-2
+3
 Databases & SQL
-In My Time, agent-quest-java
+In My Time
 2
 Java
 CS627 Java labs, LeetCode in Java
